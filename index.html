@@ -110,7 +110,7 @@
     {id:"cocina",label:"Cocina",emoji:"🍳"},
     {id:"bano",label:"Baño",emoji:"🚿"},
     {id:"recamara",label:"Recámara",emoji:"🛏️"},
-    {id:"general",label:"Hogar",emoji:"🏠"}
+    {id:"general",label:"Más para casa",emoji:"✨"}
   ];
   const CAT_MAP = Object.fromEntries(CATS.map(c=>[c.id,c]));
   let DATA = { brand: "@lonzo.reviews", tagline: "Hallazgos útiles para tu hogar en Mercado Libre · Busca por código o toca cualquier producto", theme: "dark", showPrice: false, showDiscount: false, ctaLabel: "Ver precio actual en Mercado Libre", items: [] };
@@ -212,9 +212,9 @@
       const addPh = () => {
         const ph = document.createElement("div");
         ph.className = "ph";
-        ph.textContent = (CAT_MAP[it.category] && CAT_MAP[it.category].emoji) || "🏠";
+        ph.textContent = (CAT_MAP[it.category] && CAT_MAP[it.category].emoji) || "✨";
         const sp = document.createElement("span");
-        sp.textContent = (CAT_MAP[it.category] && CAT_MAP[it.category].label) || "Hogar";
+        sp.textContent = (CAT_MAP[it.category] && CAT_MAP[it.category].label) || "Más para casa";
         ph.appendChild(sp);
         thumb.appendChild(ph);
       };
@@ -242,7 +242,7 @@
       }
       const bc = document.createElement("span");
       bc.className = "badge-cat";
-      bc.textContent = ((CAT_MAP[it.category]?.emoji || "🏠") + " " + (CAT_MAP[it.category]?.label || "Hogar"));
+      bc.textContent = ((CAT_MAP[it.category]?.emoji || "✨") + " " + (CAT_MAP[it.category]?.label || "Más para casa"));
       thumb.appendChild(bc);
 
       const body = document.createElement("div");
