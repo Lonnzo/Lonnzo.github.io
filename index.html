@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es-MX" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>@lonzo.reviews · Catálogo de Hallazgos en Mercado Libre</title>
+<meta name="description" content="Hallazgos útiles para tu hogar en Mercado Libre · Busca por código o toca cualquier producto">
+<meta name="theme-color" content="#0c0e12">
+<!-- ml-studio-catalog-gh:v4.71 -->
+<style>
+  :root{--bg:#0c0e12;--card:#151921;--card-2:#1c222d;--line:#262d3b;--text:#f8fafc;--muted:#94a3b8;--accent:#facc15;--accent-ink:#111317;--green:#22c55e;--green-bg:rgba(34,197,94,.14);--shadow:0 10px 28px rgba(0,0,0,.35)}
+  [data-theme="light"]{--bg:#f6f7f9;--card:#ffffff;--card-2:#f1f5f9;--line:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#facc15;--accent-ink:#111317;--green:#15803d;--green-bg:rgba(22,163,74,.11);--shadow:0 8px 24px rgba(15,23,42,.08)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;line-height:1.4;min-height:100vh}
+  .wrap{max-width:1040px;margin:0 auto;padding:18px 14px 48px}
+  .hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:10px 6px 16px;position:relative}
+  .theme-btn{position:absolute;top:4px;right:4px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;cursor:pointer}
+  .avatar{width:76px;height:76px;border-radius:50%;background:#111317;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .brand{margin:0;font-size:21px;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+  .tag{margin:0;font-size:13.5px;color:var(--muted);max-width:480px}
+  .sticky-bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);padding:10px 0 12px;margin:0 -4px}
+  .search-wrap{position:relative;display:flex;align-items:center}
+  .search-ico{position:absolute;left:14px;color:var(--muted);pointer-events:none;font-size:15px}
+  .search-inp{width:100%;padding:12px 40px 12px 40px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font-size:15px;font-weight:600;outline:none;transition:border-color .15s}
+  .search-inp:focus{border-color:var(--accent)}
+  .search-clr{position:absolute;right:10px;border:0;background:var(--card-2);color:var(--muted);width:26px;height:26px;border-radius:50%;font-size:13px;font-weight:800;cursor:pointer;display:none}
+  .search-clr.show{display:inline-flex;align-items:center;justify-content:center}
+  .pills{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 2px;scrollbar-width:none}
+  .pills::-webkit-scrollbar{display:none}
+  .pill{flex-shrink:0;border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+  .pill.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .pill .cnt{opacity:.72;font-size:11px;font-weight:800}
+  .meta-line{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);padding:6px 2px 10px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+  @media(min-width:920px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;transition:transform .14s,border-color .14s}
+  .card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
+  .card.is-match{border-color:var(--accent);box-shadow:0 0 0 2px rgba(250,204,21,.28)}
+  .thumb{aspect-ratio:4/5;background:var(--card-2);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:34px;padding:12px;text-align:center}
+  .ph span{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+  .badge-off{position:absolute;top:8px;left:8px;background:#16a34a;color:#fff;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:7px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+  .badge-cat{position:absolute;bottom:8px;left:8px;background:rgba(12,14,18,.78);color:#f8fafc;font-size:10px;font-weight:700;padding:3px 7px;border-radius:7px;backdrop-filter:blur(4px)}
+  .badge-match{position:absolute;top:8px;right:8px;background:var(--accent);color:var(--accent-ink);font-size:10px;font-weight:900;padding:3px 7px;border-radius:7px}
+  .body{padding:10px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .title{font-size:12.5px;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+  .price-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .price{font-size:16px;font-weight:900}
+  .orig{font-size:11.5px;color:var(--muted);text-decoration:line-through}
+  .ship{font-size:10.5px;font-weight:800;color:var(--green);background:var(--green-bg);padding:2px 6px;border-radius:6px;align-self:flex-start}
+  .code-btn{border:1px dashed var(--line);background:var(--card-2);color:var(--text);border-radius:8px;padding:5px 8px;font-size:11px;font-weight:800;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:4px}
+  .code-btn:hover{border-color:var(--accent)}
+  .cta{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:12px;padding:9px 10px;border-radius:10px;text-align:center;transition:filter .14s}
+  .cta:hover{filter:brightness(1.06)}
+  .empty{text-align:center;padding:38px 16px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:16px;font-size:14px}
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);text-align:center;font-size:11.5px;color:var(--muted)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);opacity:0;background:#111827;color:#fff;border:1px solid var(--accent);padding:9px 15px;border-radius:999px;font-size:12.5px;font-weight:700;pointer-events:none;transition:all .2s;z-index:60}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <button type="button" class="theme-btn" id="themeBtn" aria-label="Cambiar tema">☀ / ☾</button>
+    <div class="avatar" id="avatarEl" aria-hidden="true">
+      <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+        <path d="M10 16h7l6 24h24l5-16H21" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10 16h5" stroke="#facc15" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M24 24h26M25.5 32h22.5M31 24v16M39 24v16" stroke="#facc15" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="26" cy="48" r="4" stroke="#ffffff" stroke-width="3.5"/>
+        <circle cx="44" cy="48" r="4" stroke="#ffffff" stroke-width="3.5"/>
+        <path d="M47 23l8 8-6 6-8-8v-6h6z" fill="#facc15"/>
+        <circle cx="46.5" cy="27.5" r="1.4" fill="#111317"/>
+      </svg>
+    </div>
+    <h1 class="brand" id="brandEl">@lonzo.reviews</h1>
+    <p class="tag" id="tagEl">Hallazgos útiles para tu hogar en Mercado Libre · Busca por código o toca cualquier producto</p>
+  </header>
+
+  <div class="sticky-bar">
+    <div class="search-wrap">
+      <span class="search-ico">🔍</span>
+      <input type="search" id="searchInp" class="search-inp" placeholder="Busca por código (ej. 87NT) o producto…" autocomplete="off" />
+      <button type="button" id="searchClr" class="search-clr" aria-label="Limpiar búsqueda">✕</button>
+    </div>
+    <div class="pills" id="pillsEl"></div>
+  </div>
+
+  <div class="meta-line">
+    <span id="countEl">Cargando catálogo…</span>
+    <span id="updatedEl"></span>
+  </div>
+
+  <main id="gridEl" class="grid"></main>
+  <div id="emptyEl" class="empty" hidden>No encontré productos con ese código o palabra. Prueba borrando el filtro.</div>
+
+  <footer>
+    <div id="footBrand" style="font-weight:800;margin-bottom:4px">@lonzo.reviews</div>
+    <div>En calidad de Afiliado de Mercado Libre, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</div>
+  </footer>
+</div>
+<div id="toastEl" class="toast"></div>
+<script>
+(function(){
+  const CATS = [
+    {id:"all",label:"Todos",emoji:"✨"},
+    {id:"cocina",label:"Cocina",emoji:"🍳"},
+    {id:"bano",label:"Baño",emoji:"🚿"},
+    {id:"recamara",label:"Recámara",emoji:"🛏️"},
+    {id:"general",label:"Hogar",emoji:"🏠"}
+  ];
+  const CAT_MAP = Object.fromEntries(CATS.map(c=>[c.id,c]));
+  let DATA = { brand: "@lonzo.reviews", tagline: "Hallazgos útiles para tu hogar en Mercado Libre · Busca por código o toca cualquier producto", theme: "dark", showPrice: false, showDiscount: false, ctaLabel: "Ver precio actual en Mercado Libre", items: [] };
+  let activeCat = "all";
+  let query = "";
+
+  const norm = (s) => String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+  const fmtPrice = (v) => {
+    const n = parseFloat(v);
+    if (!Number.isFinite(n) || n <= 0) return "";
+    return "$" + Math.round(n).toLocaleString("es-MX");
+  };
+  const safeHref = (item) => {
+    if (item.link && /^https?:\/\//i.test(item.link)) return item.link;
+    if (item.code) return "https://listado.mercadolibre.com.mx/" + encodeURIComponent(item.code);
+    return "https://www.mercadolibre.com.mx/";
+  };
+  const safeImgSrc = (src) => {
+    const s = String(src || "").trim();
+    if (/^img\/[A-Za-z0-9_.-]+(?:\?v=\d+)?$/.test(s)) return s;
+    if (/^data:image\//i.test(s)) return s;
+    return "";
+  };
+
+  let toastTimer = null;
+  const showToast = (msg) => {
+    const el = document.getElementById("toastEl");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>el.classList.remove("show"), 2000);
+  };
+
+  const themeBtn = document.getElementById("themeBtn");
+  const syncThemeBtn = () => {
+    const cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    themeBtn.textContent = cur === "dark" ? "☀ Claro" : "☾ Oscuro";
+  };
+  syncThemeBtn();
+  themeBtn.addEventListener("click", () => {
+    const cur = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+    syncThemeBtn();
+  });
+
+  const renderPills = () => {
+    const pillsEl = document.getElementById("pillsEl");
+    pillsEl.textContent = "";
+    const allItems = Array.isArray(DATA.items) ? DATA.items : [];
+    for (const c of CATS) {
+      const cnt = c.id === "all" ? allItems.length : allItems.filter(x => x.category === c.id).length;
+      if (c.id !== "all" && cnt === 0) continue;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pill" + (activeCat === c.id ? " active" : "");
+      b.textContent = c.emoji + " " + c.label + " ";
+      const sp = document.createElement("span");
+      sp.className = "cnt";
+      sp.textContent = String(cnt);
+      b.appendChild(sp);
+      b.addEventListener("click", () => { activeCat = c.id; renderPills(); renderGrid(); });
+      pillsEl.appendChild(b);
+    }
+  };
+
+  const renderGrid = () => {
+    const grid = document.getElementById("gridEl");
+    const empty = document.getElementById("emptyEl");
+    const countEl = document.getElementById("countEl");
+    const q = norm(query);
+    const qCompact = q.replace(/[^a-z0-9]/g, "");
+    const allItems = Array.isArray(DATA.items) ? DATA.items : [];
+
+    const filtered = [];
+    for (const it of allItems) {
+      if (activeCat !== "all" && it.category !== activeCat) continue;
+      const codeNorm = norm(it.code).replace(/[^a-z0-9]/g, "");
+      const codeMatch = Boolean(qCompact.length >= 3 && codeNorm && codeNorm.includes(qCompact));
+      if (q) {
+        const hay = norm((it.title||"") + " " + (it.code||"") + " " + (CAT_MAP[it.category]?.label||""));
+        if (!codeMatch && !hay.includes(q)) continue;
+      }
+      filtered.push({ it, codeMatch });
+    }
+    filtered.sort((a,b) => (b.codeMatch ? 1 : 0) - (a.codeMatch ? 1 : 0));
+
+    countEl.textContent = filtered.length === 1 ? "1 hallazgo" : filtered.length + " hallazgos";
+    grid.textContent = "";
+    empty.hidden = filtered.length > 0;
+
+    const frag = document.createDocumentFragment();
+    for (const { it, codeMatch } of filtered) {
+      const card = document.createElement("article");
+      card.className = "card" + (codeMatch ? " is-match" : "");
+
+      const thumb = document.createElement("div");
+      thumb.className = "thumb";
+      const cleanImg = safeImgSrc(it.img);
+      const addPh = () => {
+        const ph = document.createElement("div");
+        ph.className = "ph";
+        ph.textContent = (CAT_MAP[it.category] && CAT_MAP[it.category].emoji) || "🏠";
+        const sp = document.createElement("span");
+        sp.textContent = (CAT_MAP[it.category] && CAT_MAP[it.category].label) || "Hogar";
+        ph.appendChild(sp);
+        thumb.appendChild(ph);
+      };
+      if (cleanImg) {
+        const im = document.createElement("img");
+        im.src = cleanImg;
+        im.alt = it.title || "Producto";
+        im.loading = "lazy";
+        im.onerror = () => { im.remove(); addPh(); };
+        thumb.appendChild(im);
+      } else {
+        addPh();
+      }
+      if (DATA.showDiscount === true && it.discount) {
+        const bo = document.createElement("span");
+        bo.className = "badge-off";
+        bo.textContent = it.discount;
+        thumb.appendChild(bo);
+      }
+      if (codeMatch) {
+        const bm = document.createElement("span");
+        bm.className = "badge-match";
+        bm.textContent = "✓ Código";
+        thumb.appendChild(bm);
+      }
+      const bc = document.createElement("span");
+      bc.className = "badge-cat";
+      bc.textContent = ((CAT_MAP[it.category]?.emoji || "🏠") + " " + (CAT_MAP[it.category]?.label || "Hogar"));
+      thumb.appendChild(bc);
+
+      const body = document.createElement("div");
+      body.className = "body";
+      const ttl = document.createElement("div");
+      ttl.className = "title";
+      ttl.textContent = it.title || "Producto recomendado";
+      body.appendChild(ttl);
+
+      if (DATA.showPrice === true && it.price) {
+        const pr = document.createElement("div");
+        pr.className = "price-row";
+        const pNow = document.createElement("span");
+        pNow.className = "price";
+        pNow.textContent = fmtPrice(it.price);
+        pr.appendChild(pNow);
+        if (it.origPrice && parseFloat(it.origPrice) > parseFloat(it.price)) {
+          const pOld = document.createElement("span");
+          pOld.className = "orig";
+          pOld.textContent = fmtPrice(it.origPrice);
+          pr.appendChild(pOld);
+        }
+        body.appendChild(pr);
+      }
+      if (it.freeShipping) {
+        const sh = document.createElement("span");
+        sh.className = "ship";
+        sh.textContent = "⚡ Envío gratis";
+        body.appendChild(sh);
+      }
+      if (it.code) {
+        const cb = document.createElement("button");
+        cb.type = "button";
+        cb.className = "code-btn";
+        cb.title = "Copiar código para Mercado Libre";
+        const cs = document.createElement("span");
+        cs.textContent = it.code;
+        const ci = document.createElement("span");
+        ci.textContent = "📋";
+        cb.append(cs, ci);
+        cb.addEventListener("click", () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(it.code).then(()=>showToast("✓ Código copiado: " + it.code)).catch(()=>showToast("Código: " + it.code));
+          } else {
+            showToast("Código: " + it.code);
+          }
+        });
+        body.appendChild(cb);
+      }
+
+      const a = document.createElement("a");
+      a.className = "cta";
+      a.href = safeHref(it);
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = (DATA.ctaLabel || "Ver precio actual en Mercado Libre") + " ↗";
+      body.appendChild(a);
+
+      card.append(thumb, body);
+      frag.appendChild(card);
+    }
+    grid.appendChild(frag);
+  };
+
+  const applyData = (loaded) => {
+    if (!loaded || typeof loaded !== "object") return;
+    DATA = { ...DATA, ...loaded };
+    document.getElementById("brandEl").textContent = DATA.brand || "@lonzo.reviews";
+    document.getElementById("tagEl").textContent = DATA.tagline || "";
+    document.getElementById("footBrand").textContent = DATA.brand || "@lonzo.reviews";
+    if (DATA.theme === "light" || DATA.theme === "dark") {
+      document.documentElement.setAttribute("data-theme", DATA.theme);
+      syncThemeBtn();
+    }
+    const avSrc = safeImgSrc(DATA.avatar);
+    if (avSrc) {
+      const av = document.getElementById("avatarEl");
+      if (av) {
+        av.textContent = "";
+        const im = document.createElement("img");
+        im.src = avSrc;
+        im.alt = DATA.brand || "@lonzo.reviews";
+        av.appendChild(im);
+      }
+    }
+    if (DATA.updatedAt) {
+      try {
+        const d = new Date(DATA.updatedAt);
+        document.getElementById("updatedEl").textContent = "Actualizado " + d.toLocaleDateString("es-MX", {day:"numeric",month:"short"});
+      } catch(_){}
+    }
+    renderPills();
+    renderGrid();
+  };
+
+  const inp = document.getElementById("searchInp");
+  const clr = document.getElementById("searchClr");
+  inp.addEventListener("input", () => {
+    query = inp.value;
+    clr.classList.toggle("show", Boolean(query.trim()));
+    renderGrid();
+  });
+  clr.addEventListener("click", () => {
+    inp.value = "";
+    query = "";
+    clr.classList.remove("show");
+    inp.focus();
+    renderGrid();
+  });
+
+  try {
+    const qp = new URLSearchParams(location.search).get("q");
+    if (qp) { inp.value = qp; query = qp; clr.classList.add("show"); }
+  } catch(_){}
+
+  fetch("./catalog.json?v=" + Date.now(), { cache: "no-store" })
+    .then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(applyData)
+    .catch(() => {
+      document.getElementById("countEl").textContent = "Catálogo en preparación";
+      const empty = document.getElementById("emptyEl");
+      empty.textContent = "Aún no hay productos publicados o se están actualizando. Vuelve a intentar en 1 minuto.";
+      empty.hidden = false;
+    });
+})();
+</script>
+</body>
+</html>
