@@ -91,7 +91,6 @@
 
   <div class="meta-line">
     <span id="countEl">Cargando catálogo…</span>
-    <span id="updatedEl"></span>
   </div>
 
   <main id="gridEl" class="grid"></main>
@@ -327,12 +326,6 @@
         im.alt = DATA.brand || "@lonzo.reviews";
         av.appendChild(im);
       }
-    }
-    if (DATA.updatedAt) {
-      try {
-        const d = new Date(DATA.updatedAt);
-        document.getElementById("updatedEl").textContent = "Actualizado " + d.toLocaleDateString("es-MX", {day:"numeric",month:"short"});
-      } catch(_){}
     }
     renderPills();
     renderGrid();
