@@ -6,7 +6,8 @@
 <title>@lonzo.reviews · Catálogo de Hallazgos en Mercado Libre</title>
 <meta name="description" content="Hallazgos útiles para tu hogar en Mercado Libre · Busca por código o toca cualquier producto">
 <meta name="theme-color" content="#0c0e12">
-<!-- ml-studio-catalog-gh:v4.71 -->
+<meta name="p:domain_verify" content="946bfbe0ce0f0c3a6a4a2cad215f9641"/>
+<!-- ml-studio-catalog-gh:v4.71.13 -->
 <style>
   :root{--bg:#0c0e12;--card:#151921;--card-2:#1c222d;--line:#262d3b;--text:#f8fafc;--muted:#94a3b8;--accent:#facc15;--accent-ink:#111317;--green:#22c55e;--green-bg:rgba(34,197,94,.14);--shadow:0 10px 28px rgba(0,0,0,.35)}
   [data-theme="light"]{--bg:#f6f7f9;--card:#ffffff;--card-2:#f1f5f9;--line:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#facc15;--accent-ink:#111317;--green:#15803d;--green-bg:rgba(22,163,74,.11);--shadow:0 8px 24px rgba(15,23,42,.08)}
@@ -19,6 +20,12 @@
   .avatar img{width:100%;height:100%;object-fit:cover;display:block}
   .brand{margin:0;font-size:21px;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
   .tag{margin:0;font-size:13.5px;color:var(--muted);max-width:480px}
+  .chan-btn{display:inline-flex;align-items:center;gap:6px;margin-top:2px;padding:7px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--green) 42%,var(--line));background:var(--green-bg);color:var(--green);text-decoration:none;font-size:12.5px;font-weight:800;transition:filter .15s}
+  .chan-btn:hover{filter:brightness(1.08)}
+  .chan-btn[hidden]{display:none}
+  .pin-fb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:2px 0 12px;padding:10px 13px;border-radius:12px;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));background:var(--card);font-size:12.5px;color:var(--text)}
+  .pin-fb[hidden]{display:none}
+  .pin-fb-btn{border:1px solid var(--line);background:var(--card-2);color:var(--text);padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer}
   .sticky-bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);padding:10px 0 12px;margin:0 -4px}
   .search-wrap{position:relative;display:flex;align-items:center}
   .search-ico{position:absolute;left:14px;color:var(--muted);pointer-events:none;font-size:15px}
@@ -78,6 +85,7 @@
     </div>
     <h1 class="brand" id="brandEl">@lonzo.reviews</h1>
     <p class="tag" id="tagEl">Hallazgos útiles para tu hogar en Mercado Libre · Busca por código o toca cualquier producto</p>
+    <a class="chan-btn" id="channelBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>📲 Únete al canal de hallazgos</a>
   </header>
 
   <div class="sticky-bar">
@@ -93,6 +101,7 @@
     <span id="countEl">Cargando catálogo…</span>
   </div>
 
+  <div id="pinFallbackEl" class="pin-fb" hidden><span id="pinFallbackMsg"></span><button type="button" id="pinFallbackBtn" class="pin-fb-btn">Ver todos</button></div>
   <main id="gridEl" class="grid"></main>
   <div id="emptyEl" class="empty" hidden>No encontré productos con ese código o palabra. Prueba borrando el filtro.</div>
 
@@ -170,7 +179,7 @@
       sp.className = "cnt";
       sp.textContent = String(cnt);
       b.appendChild(sp);
-      b.addEventListener("click", () => { activeCat = c.id; renderPills(); renderGrid(); });
+      b.addEventListener("click", () => { hideFallback(); activeCat = c.id; renderPills(); renderGrid(); });
       pillsEl.appendChild(b);
     }
   };
@@ -327,18 +336,75 @@
         av.appendChild(im);
       }
     }
+    const chBtn = document.getElementById("channelBtn");
+    if (chBtn && DATA.whatsappChannelUrl && /^https:///i.test(DATA.whatsappChannelUrl)) {
+      chBtn.href = DATA.whatsappChannelUrl;
+      chBtn.hidden = false;
+    }
+
+    // Aplicar parámetros de URL (?q=CODIGO&cat=cocina) con respaldo inteligente si un pin antiguo ya rotó
+    const allList = Array.isArray(DATA.items) ? DATA.items : [];
+    const hasMatches = (qText) => {
+      const qn = norm(qText);
+      const qc = qn.replace(/[^a-z0-9]/g, "");
+      return allList.some((it) => {
+        const cn = norm(it.code).replace(/[^a-z0-9]/g, "");
+        if (qc.length >= 3 && cn && cn.includes(qc)) return true;
+        return norm((it.title || "") + " " + (it.code || "") + " " + (CAT_MAP[it.category]?.label || "")).includes(qn);
+      });
+    };
+    if (initQuery) {
+      if (hasMatches(initQuery)) {
+        query = initQuery;
+        activeCat = "all";
+        inp.value = initQuery;
+        clr.classList.add("show");
+      } else if (allList.length > 0) {
+        query = "";
+        inp.value = "";
+        clr.classList.remove("show");
+        const catHasItems = initCat && allList.some((x) => x.category === initCat);
+        activeCat = catHasItems ? initCat : "all";
+        if (fbEl && fbMsg) {
+          const catLbl = catHasItems && CAT_MAP[initCat] ? CAT_MAP[initCat].label : "tu hogar";
+          fbMsg.textContent = "Este producto ya no está en el catálogo o rotó — mira hallazgos parecidos de " + catLbl + ".";
+          fbEl.hidden = false;
+        }
+      }
+    } else if (initCat && allList.some((x) => x.category === initCat)) {
+      activeCat = initCat;
+    }
+
     renderPills();
     renderGrid();
   };
 
+  const fbEl = document.getElementById("pinFallbackEl");
+  const fbMsg = document.getElementById("pinFallbackMsg");
+  const fbBtn = document.getElementById("pinFallbackBtn");
+  const hideFallback = () => { if (fbEl) fbEl.hidden = true; };
+
   const inp = document.getElementById("searchInp");
   const clr = document.getElementById("searchClr");
+  if (fbBtn) {
+    fbBtn.addEventListener("click", () => {
+      hideFallback();
+      activeCat = "all";
+      query = "";
+      inp.value = "";
+      clr.classList.remove("show");
+      renderPills();
+      renderGrid();
+    });
+  }
   inp.addEventListener("input", () => {
+    hideFallback();
     query = inp.value;
     clr.classList.toggle("show", Boolean(query.trim()));
     renderGrid();
   });
   clr.addEventListener("click", () => {
+    hideFallback();
     inp.value = "";
     query = "";
     clr.classList.remove("show");
@@ -346,9 +412,14 @@
     renderGrid();
   });
 
+  let initQuery = "";
+  let initCat = "";
   try {
-    const qp = new URLSearchParams(location.search).get("q");
-    if (qp) { inp.value = qp; query = qp; clr.classList.add("show"); }
+    const sp = new URLSearchParams(location.search);
+    initQuery = (sp.get("q") || "").trim();
+    const rawCat = norm(sp.get("cat") || "");
+    if (["cocina", "bano", "recamara", "general"].includes(rawCat)) initCat = rawCat;
+    if (initQuery) { inp.value = initQuery; query = initQuery; clr.classList.add("show"); }
   } catch(_){}
 
   fetch("./catalog.json?v=" + Date.now(), { cache: "no-store" })
